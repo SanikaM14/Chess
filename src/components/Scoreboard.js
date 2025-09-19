@@ -27,6 +27,7 @@ export default function Scoreboard({ history, status, onUndo, onRestart }) {
           {status.stalemate && <span className="badge text-bg-warning text-dark me-2">Stalemate</span>}
           {status.draw && <span className="badge text-bg-secondary me-2">Draw</span>}
           {status.check && !status.checkmate && <span className="badge text-bg-danger">Check</span>}
+          {status.timeOver && <span className="badge text-bg-danger ms-2">Time over: {status.timeOver === 'w' ? 'White' : 'Black'}</span>}
         </div>
         <div className="p-3 moves-table">
           <table className="table table-sm mb-0">
