@@ -1,38 +1,113 @@
-.App {
-  text-align: center;
+/* Theme variables */
+:root {
+  --board-light: #f0d9b5;
+  --board-dark: #b58863;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+[data-bs-theme="dark"] {
+  --board-light: #b7c0ce; /* lighter slate */
+  --board-dark: #3b4754;  /* dark slate */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Core layout */
+.board-wrapper {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
 }
 
-.App-link {
-  color: #61dafb;
+.board {
+  user-select: none;
+  border: 2px solid #333;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #eee;
+  /* Use vmin to respect device orientation and ensure the board fits both width and height */
+  width: min(96vw, 92vmin);
+  max-width: 900px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  margin: 0 auto;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.board-row {
+  display: flex;
+  width: 100%;
+}
+
+.square {
+  width: 12.5%;
+  position: relative;
+  padding-top: 12.5%; /* make square */
+  transition: background-color 120ms ease-in-out;
+}
+
+.square.light { background: var(--board-light); }
+.square.dark { background: var(--board-dark); }
+
+.square.selected { outline: 3px solid #0d6efd; outline-offset: -3px; }
+.square.last-move { box-shadow: inset 0 0 0 4px rgba(255, 230, 0, 0.55); }
+
+.square.valid { cursor: pointer; }
+.square.valid.light { background: #e9f5ff; }
+.square.valid.dark { background: #cfe9ff; }
+
+.square .piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* Scale pieces with the smaller viewport dimension for better landscape handling */
+  font-size: clamp(18px, 7.5vmin, 56px);
+  line-height: 1;
+  transition: transform 120ms ease;
+}
+
+.square:hover .piece { transform: translate(-50%, -50%) scale(1.03); }
+
+.square .dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26%;
+  height: 26%;
+  background: rgba(13,110,253,0.35);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+/* Scoreboard */
+.moves-table { max-height: 50vh; overflow: auto; }
+.moves-table table { min-width: 260px; }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .moves-table { max-height: 30vh; }
+}
+
+/* Phones (portrait/landscape) */
+@media (max-width: 575.98px) {
+  .board { width: min(96vw, 96vmin); max-width: 100%; }
+  .moves-table { max-height: 28vh; }
+  .moves-table table { font-size: 0.9rem; }
+}
+
+/* Small tablets */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .board { width: min(94vw, 90vmin); max-width: 640px; }
+}
+
+/* Large tablets */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .board { width: min(92vw, 90vmin); max-width: 720px; }
+}
+
+/* Desktops */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .board { max-width: 820px; }
+}
+
+/* Large desktops */
+@media (min-width: 1400px) {
+  .board { max-width: 960px; }
 }
